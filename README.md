@@ -16,7 +16,7 @@
 <p align="center">
   <a href="https://github.com/emanriquez/flurix-skills/stargazers"><img src="https://img.shields.io/github/stars/emanriquez/flurix-skills?style=flat&label=stars&color=0F766E" alt="GitHub stars" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-0F766E.svg" alt="MIT license" /></a>
-  <img src="https://img.shields.io/badge/skills-11-0F766E.svg" alt="11 skills" />
+  <img src="https://img.shields.io/badge/skills-12-0F766E.svg" alt="12 skills" />
   <img src="https://img.shields.io/badge/Cursor-compatible-111827.svg" alt="Cursor compatible" />
   <img src="https://img.shields.io/badge/Claude%20Code-compatible-111827.svg" alt="Claude Code compatible" />
   <a href="https://agentskills.io/"><img src="https://img.shields.io/badge/format-Agent%20Skills-134E4A.svg" alt="Agent Skills format" /></a>
@@ -152,6 +152,7 @@ Skills en layout **plano** bajo `skills/<name>/` (requerido por `npx skills`). L
 
 | Skill | Descripción |
 |-------|-------------|
+| [react-native-security-best-practices](skills/react-native-security-best-practices/) | RASP, anti-tamper, TLS/cleartext, Keychain, ProGuard, permisos (sin marca ni secretos) |
 | [android-antifrida](skills/android-antifrida/) | Integrar [AntiFrida](https://github.com/emanriquez/Android-AntiFrida) (detección Frida/hooking) |
 | [post-quantum-crypto](skills/post-quantum-crypto/) | Auditoría y plan de migración PQC (TLS, ML-KEM, HNDL) |
 
