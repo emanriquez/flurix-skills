@@ -16,7 +16,7 @@
 <p align="center">
   <a href="https://github.com/emanriquez/flurix-skills/stargazers"><img src="https://img.shields.io/github/stars/emanriquez/flurix-skills?style=flat&label=stars&color=0F766E" alt="GitHub stars" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-0F766E.svg" alt="MIT license" /></a>
-  <img src="https://img.shields.io/badge/skills-15-0F766E.svg" alt="15 skills" />
+  <img src="https://img.shields.io/badge/skills-36-0F766E.svg" alt="36 skills" />
   <img src="https://img.shields.io/badge/Cursor-compatible-111827.svg" alt="Cursor compatible" />
   <img src="https://img.shields.io/badge/Claude%20Code-compatible-111827.svg" alt="Claude Code compatible" />
   <a href="https://agentskills.io/"><img src="https://img.shields.io/badge/format-Agent%20Skills-134E4A.svg" alt="Agent Skills format" /></a>
@@ -27,7 +27,7 @@
   &nbsp;·&nbsp;
   <a href="#catalog">Catalog</a>
   &nbsp;·&nbsp;
-  <a href="#recommended">Recommended</a>
+  <a href="#also-recommended">Also recommended</a>
   &nbsp;·&nbsp;
   <a href="#mcp-kapso">MCP</a>
   &nbsp;·&nbsp;
@@ -44,44 +44,28 @@
 
 Este catálogo nace de **experiencia real de trabajo**, no de teoría aislada. Lo compartimos para **inspirar** a equipos y developers a construir sistemas **responsables, limpios y seguros**, con mejores prácticas que se puedan aplicar de verdad.
 
-Solo publicamos skills que **hoy estamos usando** (o acabamos de validar en proyectos propios). Si algo deja de servirnos, lo depuramos. La idea no es acumular ruido: es transferir oficio — arquitectura, producto, seguridad, email, mobile — para que otros avancen más rápido sin reinventar los mismos errores.
-
-Estructura inspirada en catálogos como [claude-code-templates](https://github.com/davila7/claude-code-templates), enfocada en skills reutilizables (`SKILL.md` + referencias).
+Solo publicamos skills que **hoy estamos usando** (o acabamos de validar). Incluye oficio propio Flurix y skills open-source que usamos a diario (con atribución). Si algo deja de servir, lo depuramos.
 
 | Principio | Qué significa aquí |
 |-----------|-------------------|
-| **Experiencia vivida** | Skills sacados de repos y productos en producción |
-| **Responsable** | Seguridad, compliance y límites explícitos en las instrucciones |
-| **Limpio** | Arquitectura y UX con reglas claras, sin ruido de catálogo |
-| **Seguro** | Sin secretos en el repo; tokens solo por env en runtime |
+| **Experiencia vivida** | Skills de producción + vendored de tools que corremos |
+| **Responsable** | Seguridad, compliance y límites explícitos |
+| **Limpio** | Layout plano `skills/<name>/` para `npx skills` |
+| **Seguro** | Sin secretos en el repo; tokens solo por env |
 
 ## Install
-
-Un comando con el [Skills CLI](https://skills.sh/):
 
 ```bash
 # Todo el catálogo
 npx skills add emanriquez/flurix-skills
 
-# Un skill
-npx skills add emanriquez/flurix-skills@ui-ux-pro-max
+# Ejemplos
+npx skills add emanriquez/flurix-skills@diagram-design
+npx skills add emanriquez/flurix-skills@app-store-compliance
+npx skills add emanriquez/flurix-skills@code-review
+npx skills add emanriquez/flurix-skills@ffmpeg-skill
 npx skills add emanriquez/flurix-skills@kapso
-npx skills add emanriquez/flurix-skills@backoffice-best-practices
 ```
-
-<details>
-<summary>Skills oficiales de Kapso (complemento)</summary>
-
-Para workflows profundos de integración WhatsApp, Kapso publica su propio catálogo:
-
-```bash
-npx skills add gokapso/agent-skills
-```
-
-El skill [`kapso`](skills/kapso/) de este repo es el **hub** (MCP + CLI + cuándo usar qué). Los de `gokapso` cubren integrate / automate / observe / calling.
-
-</details>
-
 
 <details>
 <summary>Instalación manual (Cursor / Claude Code)</summary>
@@ -93,129 +77,122 @@ El skill [`kapso`](skills/kapso/) de este repo es el **hub** (MCP + CLI + cuánd
 | Claude Code (proyecto) | `.claude/skills/<nombre>/` |
 | Claude Code (personal) | `~/.claude/skills/<nombre>/` |
 
-```bash
-cp -R skills/repo-analyzer .cursor/skills/
-# o
-cp -R skills/repo-analyzer .claude/skills/
-```
+Guía: [docs/install-cursor-claude.md](docs/install-cursor-claude.md)
 
-Guía completa: [docs/install-cursor-claude.md](docs/install-cursor-claude.md)
+</details>
+
+<details>
+<summary>Complementos oficiales (no duplicados aquí)</summary>
+
+```bash
+npx skills add gokapso/agent-skills          # WhatsApp deep workflows
+npx skills add mattpocock/skills             # updates del set engineering
+npx skills add cathrynlavery/diagram-design  # updates diagramas
+npx skills add mjmirza/app-store-compliance@app-store-compliance
+npx skills add kajisho5/ffmpeg-skill
+```
 
 </details>
 
 ## MCP (Kapso)
 
-Usamos [Kapso](https://kapso.ai) para WhatsApp. En el repo hay un ejemplo listo para Cursor/Claude:
-
 - [`.mcp.json.example`](.mcp.json.example) — Docs MCP + Project MCP  
 - [`.env.example`](.env.example) — `KAPSO_API_KEY` (nunca commitear la real)
 
-| Server | URL | Para qué |
-|--------|-----|----------|
-| **kapso-docs** | `https://docs.kapso.ai/mcp` | Documentación (sin secretos) |
-| **kapso** | `https://api.kapso.ai/mcp` | Operar el proyecto (mensajes, números, webhooks…) |
+| Server | URL |
+|--------|-----|
+| **kapso-docs** | `https://docs.kapso.ai/mcp` |
+| **kapso** | `https://api.kapso.ai/mcp` |
 
-Copia el ejemplo a tu config MCP de Cursor y exporta `KAPSO_API_KEY` solo si necesitas Project MCP. Empieza en **read-only**. Guía: [skills/kapso](skills/kapso/) · [docs Kapso MCP](https://docs.kapso.ai/docs/whatsapp/mcp).
+Guía: [skills/kapso](skills/kapso/) · [docs Kapso MCP](https://docs.kapso.ai/docs/whatsapp/mcp)
 
 ## Catalog
 
-Skills en layout **plano** bajo `skills/<name>/` (requerido por `npx skills`). Las categorías son solo para navegar.
+Layout plano: `skills/<name>/SKILL.md`.
 
-### WhatsApp / Kapso
-
-| Skill | Descripción |
-|-------|-------------|
-| [kapso](skills/kapso/) | Hub Kapso: Project MCP, Docs MCP, CLI, seguridad; apunta a [gokapso/agent-skills](https://github.com/gokapso/agent-skills) |
-
-### Product & UX
+### Flurix (propios)
 
 | Skill | Descripción |
 |-------|-------------|
-| [ui-ux-pro-max](skills/ui-ux-pro-max/) | Design intelligence (estilos, paletas, tipografía, UX). Upstream: [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) |
-| [diagram-design](skills/diagram-design/) | Hub → [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design): diagramas HTML+SVG editoriales |
-| [backoffice-best-practices](skills/backoffice-best-practices/) | Admin/CRM denso: auth shell, sidebar, DataTables, fichas, soft-delete, toasts |
+| [kapso](skills/kapso/) | Hub WhatsApp/Kapso (MCP + CLI); deep skills vía gokapso |
+| [backoffice-best-practices](skills/backoffice-best-practices/) | Admin/CRM denso |
+| [frontend-architecture-best-practices](skills/frontend-architecture-best-practices/) | Feature folders, API/session, contracts |
+| [repo-analyzer](skills/repo-analyzer/) | Evidence packs / score ([code-analyzer](https://github.com/emanriquez/code-analyzer)) |
+| [react-native-security-best-practices](skills/react-native-security-best-practices/) | RASP, TLS, Keychain, ProGuard |
+| [android-antifrida](skills/android-antifrida/) | AntiFrida Android |
+| [post-quantum-crypto](skills/post-quantum-crypto/) | Migración PQC |
 
-### Engineering
+### Design & media (vendored)
 
-| Skill | Descripción |
-|-------|-------------|
-| [frontend-architecture-best-practices](skills/frontend-architecture-best-practices/) | Feature folders, API/session compartidos, route gates, contracts package |
-| [repo-analyzer](skills/repo-analyzer/) | CLI [code-analyzer](https://github.com/emanriquez/code-analyzer): evidence pack, SCA/SAST, score VC |
+| Skill | Upstream |
+|-------|----------|
+| [ui-ux-pro-max](skills/ui-ux-pro-max/) | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) |
+| [diagram-design](skills/diagram-design/) | [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design) |
+| [ffmpeg-skill](skills/ffmpeg-skill/) | [kajisho5/ffmpeg-skill](https://github.com/kajisho5/ffmpeg-skill) |
 
-### Email
+### Mobile store (vendored)
 
-| Skill | Descripción |
-|-------|-------------|
-| [agent-email-inbox](skills/agent-email-inbox/) | Inbound email → acciones con patrones de seguridad (upstream Resend) |
-| [email-best-practices](skills/email-best-practices/) | Deliverability, SPF/DKIM/DMARC, compliance, accesibilidad |
-| [react-email](skills/react-email/) | Templates HTML con React Email |
-| [resend](skills/resend/) | API Resend: envío, inbound, templates, webhooks |
-| [resend-cli](skills/resend-cli/) | Operar Resend desde terminal / CI |
+| Skill | Upstream |
+|-------|----------|
+| [app-store-compliance](skills/app-store-compliance/) | [mjmirza/app-store-compliance](https://github.com/mjmirza/app-store-compliance) |
+| [app-store-audit](skills/app-store-audit/) | same |
 
-### Security
+### Engineering — Matt Pocock (vendored)
 
-| Skill | Descripción |
-|-------|-------------|
-| [react-native-security-best-practices](skills/react-native-security-best-practices/) | RASP, anti-tamper, TLS/cleartext, Keychain, ProGuard, permisos (sin marca ni secretos) |
-| [app-store-compliance](skills/app-store-compliance/) | Hub → [mjmirza/app-store-compliance](https://github.com/mjmirza/app-store-compliance): Store/Play pre-submit |
-| [android-antifrida](skills/android-antifrida/) | Integrar [AntiFrida](https://github.com/emanriquez/Android-AntiFrida) (detección Frida/hooking) |
-| [post-quantum-crypto](skills/post-quantum-crypto/) | Auditoría y plan de migración PQC (TLS, ML-KEM, HNDL) |
+De [mattpocock/skills](https://github.com/mattpocock/skills) (`skills/engineering/*`):
 
-## Recommended
+| Skill | Skill | Skill |
+|-------|-------|-------|
+| [ask-matt](skills/ask-matt/) | [code-review](skills/code-review/) | [codebase-design](skills/codebase-design/) |
+| [diagnosing-bugs](skills/diagnosing-bugs/) | [domain-modeling](skills/domain-modeling/) | [grill-with-docs](skills/grill-with-docs/) |
+| [implement](skills/implement/) | [implement-spec](skills/implement-spec/) | [improve-codebase-architecture](skills/improve-codebase-architecture/) |
+| [pr](skills/pr/) | [prototype](skills/prototype/) | [research](skills/research/) |
+| [retro](skills/retro/) | [tdd](skills/tdd/) | [to-spec](skills/to-spec/) |
+| [to-tickets](skills/to-tickets/) | [triage](skills/triage/) | [wayfinder](skills/wayfinder/) |
+| [wizard](skills/wizard/) | | |
 
-Skills/herramientas de [trending](https://github.com/trending) (diario + [mensual](https://github.com/trending?since=monthly)) que encajan con el criterio Flurix. Detalle: [docs/recommended-skills.md](docs/recommended-skills.md).
+### Email (Resend)
 
-```bash
-npx skills add mjmirza/app-store-compliance@app-store-compliance
-npx skills add cathrynlavery/diagram-design
-npx skills add mattpocock/skills          # ingeniería composable
-npx skills add gokapso/agent-skills       # WhatsApp (junto a nuestro hub kapso)
-```
+| Skill | Skill |
+|-------|-------|
+| [agent-email-inbox](skills/agent-email-inbox/) | [email-best-practices](skills/email-best-practices/) |
+| [react-email](skills/react-email/) | [resend](skills/resend/) |
+| [resend-cli](skills/resend-cli/) | |
 
-También útiles: [obra/superpowers](https://github.com/obra/superpowers), [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills), [vercel-labs/agent-browser](https://github.com/vercel-labs/agent-browser), [kajisho5/ffmpeg-skill](https://github.com/kajisho5/ffmpeg-skill), MCP [Chrome DevTools](https://github.com/ChromeDevTools/chrome-devtools-mcp) / [Infisical](https://github.com/Infisical/infisical).
+## Also recommended
 
-No catalogamos bundles ofensivos de red-team ni hunters OSINT: chocan con el posicionamiento de sistemas responsables.
+Todavía no vendored (o son MCP/productos). Detalle: [docs/recommended-skills.md](docs/recommended-skills.md).
+
+- [obra/superpowers](https://github.com/obra/superpowers) · [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills) · [vercel-labs/agent-browser](https://github.com/vercel-labs/agent-browser)
+- MCP: [Chrome DevTools](https://github.com/ChromeDevTools/chrome-devtools-mcp) · [Infisical](https://github.com/Infisical/infisical) · [cursor/plugins](https://github.com/cursor/plugins)
+
+No catalogamos bundles ofensivos de red-team ni hunters OSINT.
 
 ## Layout
 
 ```text
-flurix-skills/
-├── skills/
-│   └── <skill-name>/
-│       ├── SKILL.md       # requerido
-│       ├── references/    # opcional
-│       └── scripts/       # opcional
-├── docs/
-├── .mcp.json.example      # Kapso Docs + Project MCP
-├── .env.example
-├── CONTRIBUTING.md
-└── README.md
+skills/<name>/SKILL.md   # + references/, scripts/, assets/…
+docs/
+.mcp.json.example
 ```
-
-Cómo agregar uno nuevo: [docs/adding-a-skill.md](docs/adding-a-skill.md).
 
 ## Contributing
 
-Las contribuciones son bienvenidas cuando aportan **oficio usable**.
+1. Añade `skills/<nombre>/SKILL.md`  
+2. Actualiza este catálogo  
+3. PR  
 
-1. Fork / clone  
-2. Añade `skills/<nombre>/SKILL.md`  
-3. Actualiza la tabla del catálogo en este README  
-4. Abre un PR  
-
-Ver [CONTRIBUTING.md](CONTRIBUTING.md). Borradores → `other/` hasta que estén listos.
+Ver [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Attribution
 
-- Skills de email: [Resend](https://resend.com/agent-skills).
-- [ui-ux-pro-max](skills/ui-ux-pro-max/): [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) (MIT).
-- Hubs [app-store-compliance](skills/app-store-compliance/), [diagram-design](skills/diagram-design/): apuntan a upstream (no vendor del playbook completo).
+Vendored skills llevan nota **Attribution** en su `SKILL.md` y `metadata` cuando aplica. Preferir upstream para updates frescos.
 
-Revisa `metadata.source` / license en cada `SKILL.md`. Si solo necesitas el paquete al día, preferir upstream.
+- Resend · nextlevelbuilder/ui-ux-pro-max-skill · cathrynlavery/diagram-design · mjmirza/app-store-compliance · mattpocock/skills · kajisho5/ffmpeg-skill
 
 ## License
 
-[MIT](LICENSE) — salvo que un skill declare otra licencia en su frontmatter.
+[MIT](LICENSE) para contenido Flurix. Skills vendored pueden declarar otra licencia en frontmatter (respétala).
 
 ---
 
