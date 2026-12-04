@@ -10,7 +10,7 @@ description: >-
 license: MIT
 metadata:
   author: flurix
-  version: "1.0.0"
+  version: "1.1.0"
   last-reviewed: "2026-12-04"
 ---
 
@@ -67,6 +67,21 @@ iOS: do not invent a “from store” API — if the library only covers Android
 
 Blocking screen must stop reservations, payments, Bluetooth, etc., while active.
 
+**Provider pattern:** wrap the app in a `ComplianceProvider` that receives the policy as data, so the matrix lives in one place and differs per build:
+
+```tsx
+<ComplianceProvider
+  tolerableSecurity={{ installedFromStore: Platform.OS === 'ios', emulator: __DEV__ }}
+  tolerableHooks={{ usbDebugging: true }}          // early maturity; tighten later
+>
+  <App />
+</ComplianceProvider>
+```
+
+- Default for every check is **intolerable**; tolerances are explicit and reviewed.
+- Re-run the checks when the app returns to the foreground (`AppState` → `active`), not only at launch.
+- The block screen comes from the provider, so no screen can render around it.
+
 ## 2. Native anti-tamper (Android)
 
 Prefer **defense in depth**:
@@ -113,9 +128,19 @@ If pinning code exists but is **Ready**:
 - Session tokens and sensitive blobs → **Keychain / Keystore** (e.g. `react-native-keychain`), not plaintext SharedPreferences / loose AsyncStorage.  
 - APIs use Bearer (or equivalent); app does not invent backend authorization.  
 - One-shot migration: sensitive keys → secure store; non-sensitive → AsyncStorage.  
-- Accessibility: choose consciously (e.g. after-first-unlock if a companion surface must read session). Document why.  
+- Accessibility: choose consciously and document why:
+
+| Keychain accessibility | Use for | Trade-off |
+|------------------------|---------|-----------|
+| `WHEN_UNLOCKED_THIS_DEVICE_ONLY` | **Default for session tokens** | Unreadable while locked; not in backups or other devices |
+| `AFTER_FIRST_UNLOCK(_THIS_DEVICE_ONLY)` | Only if background work (offline sync, background fetch, widgets, CarPlay) must call the API while locked | Readable while locked after first unlock; prefer the `_THIS_DEVICE_ONLY` variant |
+| `BIOMETRY_CURRENT_SET_OR_DEVICE_PASSCODE` (access control) | A **separate** item that gates biometric unlock | Invalidated when biometrics change — handle and re-login |
+
 - On Android Keystore invalidation (biometric/lock change): clear dead entries so next login can recreate.  
 - `allowBackup=false` (Android) to avoid backup export of app data when appropriate.
+- Refresh proactively before expiry (e.g. at 50 of 60 minutes) instead of failing requests mid-flow.
+- Server-enforced **minimum app version**: the API answers HTTP 426 for old builds and the app shows a forced-update screen.
+- Crypto in JS: prefer `@noble/*` or platform crypto; `crypto-js` is unmaintained.
 
 ## 5. Release hardening (Android)
 
@@ -135,8 +160,18 @@ Telemetry/crash tools support security; they do not replace controls.
 - Capture security-block events.  
 - Filter expected network noise (timeout, offline) so it is not treated as a security incident.  
 - Device identifiers in API headers: minimize and document retention.
+- Crash reporting with `sendDefaultPii: false` plus a `beforeSend` scrubber for tokens, JWTs, emails and cookies.
+- Network logs only in dev builds (`__DEV__`).
+- iOS: start tracking SDKs (crash/analytics/push providers that track) only after App Tracking Transparency consent where required; if denied, send nothing.
 
-## 8. Out of scope (say explicitly)
+## 8. Build configuration and secrets
+
+- Generate a typed env file (e.g. `env.generated.ts`) from `.env` at bundle time; git-ignore it and keep only public or semi-public values (URLs, public IDs).
+- **Never track `.env*` per environment or country** in git; keep `.env.example` only and inject real values in CI.
+- Release builds accept only an `https` base URL.
+- Debug keystores of vendored example projects should not live in the repo; prefer `patches/` over copying whole libraries.
+
+## 9. Out of scope (say explicitly)
 
 - Backend role checks, rate limits, JWT expiry policy  
 - Pin rotation operations (when pinning is Active)  
@@ -151,7 +186,10 @@ RN security review:
 - [ ] RASP matrix documented (block vs tolerate vs dev-only)
 - [ ] Android native anti-tamper Active in release (or gap accepted)
 - [ ] No production cleartext debt left unexplained
-- [ ] Tokens only in secure storage
+- [ ] Tokens only in secure storage, accessibility documented
+- [ ] Checks re-run on foreground; tolerances explicit
+- [ ] No `.env*` tracked; generated env file ignored
+- [ ] Crash/analytics scrub PII; tracking gated by consent (iOS)
 - [ ] allowBackup / ATS reviewed
 - [ ] Pinning Ready ⇒ rotation plan before enable
 - [ ] ProGuard keeps JNI; no secrets in repo
@@ -166,6 +204,13 @@ RN security review:
 3. Prefer linking `android-antifrida` over pasting full native integration.  
 4. Never invent or request real pins, API keys, or keystore passwords.  
 5. Mark honest **Partial** / **Ready** debt instead of claiming “secure”.
+
+## From experience
+
+- Two apps from the same team stored the session with **different Keychain accessibility**; the one using after-first-unlock did it for background sync without writing down why. Decide per item and document it.
+- Re-checking compliance **on foreground** caught tools attached after launch, which launch-only checks missed.
+- Keeping the policy as **provider props** made it possible to tolerate sideloading on one channel and block it on another without code forks.
+- Per-country `.env` files ended up tracked in git; patterns in `.gitignore` plus CI injection would have prevented it.
 
 ## Deeper reference
 

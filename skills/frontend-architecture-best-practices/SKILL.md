@@ -10,7 +10,7 @@ description: >-
 license: MIT
 metadata:
   author: flurix
-  version: "1.0.0"
+  version: "1.1.0"
   last-reviewed: "2026-12-04"
 ---
 
@@ -114,6 +114,40 @@ features/people/
 
 Grow when needed: `hooks/`, `api.ts` (feature-local wrappers), `types.ts`. Prefer feature-local API wrappers that call `shared/api` over importing 50 named exports into a page.
 
+## Domain package and repositories (mock | API)
+
+Lets a clickable prototype become the real product without rewriting screens.
+
+```text
+packages/
+  domain/             # pure TS: types + business rules (price, tax, IDs, capacity…) + tests
+apps/web/src/
+  features/<name>/repo.ts      # the only place that knows where data comes from
+  features/mappers/apiToDomain.ts
+  mocks/                        # believable, clearly fictitious data
+```
+
+1. **Business rules live only in `domain`**, as pure functions with unit tests. Front and API both import them; no rule is re-implemented in a component or a controller.
+2. **Repositories return domain types.** Each feature exposes `listX`, `getX`, `saveX` that read mocks when no API base URL is configured and call `shared/api` otherwise. Screens never know which.
+3. **Mappers at the edge.** API DTO → domain type in one file per resource; the UI never consumes raw DTOs.
+4. **Same types in both modes**, so switching from mocks to API is a config change, not a refactor.
+5. **Scope freeze in config.** A `productionV1Scope`-style flag hides menu entries and routes that are not part of the release; navigation reads it from one place.
+
+```ts
+export async function listClients(q?: string): Promise<Client[]> {
+  if (!hasApi()) return filterMocks(mockClients, q);
+  const rows = await apiRequest<ApiClient[]>(`/clients${toQuery({ q })}`);
+  return rows.map(mapClient);
+}
+```
+
+## Large lists
+
+- Prefer a **paged endpoint** returning `{ items, total, counts }` (counts for filter chips over the visible universe) over downloading everything and filtering in memory.
+- The server runs items, total and counts **in parallel**; on a remote DB that was ~0.7 s and ~11 KB vs ~3 s and ~2.7 MB for the full download.
+- Bulk imports: send in batches (e.g. 250 rows) from a background task with global progress; let the server group identical updates.
+- Keep filter/page state in URL search params so views are shareable.
+
 ## Cross-feature communication
 
 Order of preference:
@@ -139,6 +173,15 @@ Order of preference:
 - Auth checks copy-pasted into every page instead of a gate + role redirects  
 - Mixing MUI/Ant/shadcn primitives randomly across new screens (migrate by surface)  
 - Putting all routes and data fetching inside `App.tsx`  
+- Components that branch on `if (mock)` instead of going through a repository  
+- Raw API DTOs rendered directly in screens  
+
+## From experience
+
+- Starting with **repositories over mocks** let users validate flows weeks before the API existed; the later API switch touched repos and mappers only.
+- A **pure `domain` package with tests** caught rule drift between the quote screen and the API (tax, rounding, IDs) that manual testing missed.
+- Loading the full dataset "for the dashboard" was fine at hundreds of rows and painful at thousands; design the paged endpoint early for any list that grows with the business.
+- Session tokens: keep the access token in memory and the refresh in an HttpOnly cookie; see `app-security-baseline`.
 
 ## Agent workflow
 
