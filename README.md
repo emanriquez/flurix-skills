@@ -5,6 +5,12 @@ Catálogo público de **Agent Skills** para developers — compatible con **Curs
 Formato: [Agent Skills](https://agentskills.io/) (`SKILL.md` + recursos opcionales).  
 Inspirado en la organización por categorías de [claude-code-templates](https://github.com/davila7/claude-code-templates), sin el CLI/marketplace completo (aún).
 
+## Por qué existe este repo
+
+Este catálogo nace de **experiencia real de trabajo**, no de teoría aislada. Lo compartimos para **inspirar** a equipos y developers a construir sistemas **responsables, limpios y seguros**, con mejores prácticas que se puedan aplicar de verdad.
+
+Solo publicamos skills que **hoy estamos usando** (o acabamos de validar en proyectos propios). Si algo deja de servirnos, lo depuramos. La idea no es acumular ruido: es transferir oficio — arquitectura, producto, seguridad, email, mobile — para que otros avancen más rápido sin reinventar los mismos errores.
+
 ## Install
 
 ```bash
