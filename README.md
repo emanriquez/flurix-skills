@@ -16,7 +16,7 @@
 <p align="center">
   <a href="https://github.com/emanriquez/flurix-skills/stargazers"><img src="https://img.shields.io/github/stars/emanriquez/flurix-skills?style=flat&label=stars&color=0F766E" alt="GitHub stars" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-0F766E.svg" alt="MIT license" /></a>
-  <img src="https://img.shields.io/badge/skills-12-0F766E.svg" alt="12 skills" />
+  <img src="https://img.shields.io/badge/skills-13-0F766E.svg" alt="13 skills" />
   <img src="https://img.shields.io/badge/Cursor-compatible-111827.svg" alt="Cursor compatible" />
   <img src="https://img.shields.io/badge/Claude%20Code-compatible-111827.svg" alt="Claude Code compatible" />
   <a href="https://agentskills.io/"><img src="https://img.shields.io/badge/format-Agent%20Skills-134E4A.svg" alt="Agent Skills format" /></a>
@@ -62,8 +62,8 @@ Un comando con el [Skills CLI](https://skills.sh/):
 npx skills add emanriquez/flurix-skills
 
 # Un skill
+npx skills add emanriquez/flurix-skills@ui-ux-pro-max
 npx skills add emanriquez/flurix-skills@kapso
-npx skills add emanriquez/flurix-skills@repo-analyzer
 npx skills add emanriquez/flurix-skills@backoffice-best-practices
 ```
 
@@ -129,6 +129,7 @@ Skills en layout **plano** bajo `skills/<name>/` (requerido por `npx skills`). L
 
 | Skill | Descripción |
 |-------|-------------|
+| [ui-ux-pro-max](skills/ui-ux-pro-max/) | Design intelligence (estilos, paletas, tipografía, UX). Upstream: [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) |
 | [backoffice-best-practices](skills/backoffice-best-practices/) | Admin/CRM denso: auth shell, sidebar, DataTables, fichas, soft-delete, toasts |
 
 ### Engineering
@@ -187,7 +188,10 @@ Ver [CONTRIBUTING.md](CONTRIBUTING.md). Borradores → `other/` hasta que estén
 
 ## Attribution
 
-Skills de email basados en el trabajo abierto de [Resend](https://resend.com/agent-skills). Revisa `metadata.source` / license en cada `SKILL.md`. Si solo necesitas el paquete Resend al día, preferir upstream.
+- Skills de email: [Resend](https://resend.com/agent-skills).
+- [ui-ux-pro-max](skills/ui-ux-pro-max/): [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) (MIT).
+
+Revisa `metadata.source` / license en cada `SKILL.md`. Si solo necesitas el paquete al día, preferir upstream.
 
 ## License
 
