@@ -29,6 +29,18 @@ Guía completa: [docs/install-cursor-claude.md](docs/install-cursor-claude.md)
 
 Skills live **flat** under `skills/<name>/` (required by `npx skills`). Categories below are only for browsing.
 
+### product / ux
+
+| Skill | Description |
+|-------|-------------|
+| [backoffice-best-practices](skills/backoffice-best-practices/) | Premium dense admin/CRM UX: auth shell, sidebar, DataTables, entity fichas, soft-delete, toasts. Brand-agnostic. |
+
+### engineering
+
+| Skill | Description |
+|-------|-------------|
+| [frontend-architecture-best-practices](skills/frontend-architecture-best-practices/) | React/Vite feature folders, shared API/session, route gates, contracts package, admin vs client split. |
+
 ### email
 
 | Skill | Description |
