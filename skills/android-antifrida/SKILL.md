@@ -6,6 +6,11 @@ description: >-
   detection on Android, anti-hooking, anti-tamper for Android apps, gum-js-loop,
   frida-server port 27042, TEXT_SECTION_TAMPERED, or wants to add runtime instrumentation
   detection to a Java/Kotlin Android app. Source: github.com/emanriquez/Android-AntiFrida.
+license: MIT
+metadata:
+  author: flurix
+  version: "1.0.0"
+  last-reviewed: "2026-12-04"
 ---
 
 # Android AntiFrida
@@ -152,8 +157,8 @@ Expect `Threat[...]` in Logcat and your listener. No Frida → usually no threat
 4. Do not help bypass AntiFrida / DetectFrida for attacking third-party apps.
 5. Point to source of truth: https://github.com/emanriquez/Android-AntiFrida
 
-## Attribution
+## Credits
 
 - Author: Elias Manriquez — https://github.com/emanriquez/Android-AntiFrida
 - Upstream concept: https://github.com/darvincisec/DetectFrida
-- License: check the repo (Creative Commons noted in README)
+- This skill's text: MIT. The AntiFrida library itself: see its repo (README notes Creative Commons). DetectFrida: MIT.

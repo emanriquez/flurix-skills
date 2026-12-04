@@ -137,6 +137,8 @@ Layout plano: `skills/<name>/SKILL.md`.
 | [app-store-compliance](skills/app-store-compliance/) | [mjmirza/app-store-compliance](https://github.com/mjmirza/app-store-compliance) |
 | [app-store-audit](skills/app-store-audit/) | same |
 
+> **Licencia distinta:** estas dos usan [OpenRoots Agent License 2.3](https://openroots.org/licenses/ora/2.3) (no MIT): gratis bajo USD 20M de ingresos anuales, royalty por encima y sin permiso para entrenar modelos de IA. Además necesitan el clon del upstream para correr sus scripts.
+
 ### Engineering — Matt Pocock (vendored)
 
 De [mattpocock/skills](https://github.com/mattpocock/skills) (`skills/engineering/*`):
@@ -171,28 +173,31 @@ No catalogamos bundles ofensivos de red-team ni hunters OSINT.
 ## Layout
 
 ```text
-skills/<name>/SKILL.md   # + references/, scripts/, assets/…
+skills/<name>/SKILL.md   # + LICENSE (vendored), references/, scripts/, assets/…
+other/                   # borradores, no publicados
+scripts/validate_skills.py
 docs/
 .mcp.json.example
 ```
 
 ## Contributing
 
-1. Añade `skills/<nombre>/SKILL.md`  
+1. Añade `skills/<nombre>/SKILL.md` (borradores en [`other/`](other/))  
 2. Actualiza este catálogo  
-3. PR  
+3. `python3 scripts/validate_skills.py`  
+4. PR  
 
 Ver [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Attribution
 
-Vendored skills llevan nota **Attribution** en su `SKILL.md` y `metadata` cuando aplica. Preferir upstream para updates frescos.
+Vendored skills llevan sección **Attribution** en su `SKILL.md`, `metadata.source` y el `LICENSE` del upstream en su carpeta. Preferir upstream para updates frescos.
 
 - Resend · nextlevelbuilder/ui-ux-pro-max-skill · cathrynlavery/diagram-design · mjmirza/app-store-compliance · mattpocock/skills · kajisho5/ffmpeg-skill
 
 ## License
 
-[MIT](LICENSE) para contenido Flurix. Skills vendored pueden declarar otra licencia en frontmatter (respétala).
+[MIT](LICENSE) para contenido Flurix. Cada skill vendored conserva la licencia de su upstream (`license` en el frontmatter + `LICENSE` en su carpeta); las de app-store usan ORA-2.3.
 
 ---
 

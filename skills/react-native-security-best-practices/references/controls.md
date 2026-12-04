@@ -14,7 +14,7 @@ Map themes to typical locations in a React Native tree. Paths are **examples**, 
 | Auth/session API | Auth service |
 | Biometrics | Sign-in / unlock screens |
 | Network security XML | `res/xml/` (often unused until wired in manifest) |
-| Pinning (if any) | OkHttp / native pinning factory — keep **Preparado** until rotation ready |
+| Pinning (if any) | OkHttp / native pinning factory — keep **Ready** until rotation ready |
 | ATS | iOS `Info.plist` |
 | Manifest / permissions | `AndroidManifest.xml`, `Info.plist` |
 | ProGuard / signing | `android/app/build.gradle`, `proguard-rules.pro` |

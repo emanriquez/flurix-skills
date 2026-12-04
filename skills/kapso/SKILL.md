@@ -7,6 +7,11 @@ description: >-
   broadcasts, WhatsApp flows, or integrating messaging into an app. Prefer live
   MCP/CLI over inventing API calls; install official gokapso/agent-skills for
   deep integrate/automate/observe workflows.
+license: MIT
+metadata:
+  author: flurix
+  version: "1.0.0"
+  last-reviewed: "2026-12-04"
 ---
 
 # Kapso

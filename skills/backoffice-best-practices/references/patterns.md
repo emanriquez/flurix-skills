@@ -43,7 +43,7 @@ Checklist:
 - Empty: Lucide + label + CTA that starts the happy path
 - Hover rows with color only (no translate that jumps the grid)
 
-## Entity ficha
+## Entity record detail (ficha)
 
 ```
 [ Avatar ] Name · contacts · tags · primary CTA
@@ -86,7 +86,7 @@ Ship backoffice polish in thin vertical slices:
 3. Shell  
 4. One pilot DataTable  
 5. Global toasts  
-6. One ficha  
+6. One record detail page  
 7. Soft-delete on one resource  
 
 Update a libraries/registry note in the project when stack choices change.

@@ -71,3 +71,9 @@ Add reliability: [Sending Reliability](./references/sending-reliability.md) (ret
 
 **Accessibility?**
 Most emails fail basic accessibility checks. See [Accessibility](./references/accessibility.md) for `lang`/`dir`, presentational tables, headings, alt text, `<title>`, and contrast.
+
+---
+
+## Attribution
+
+Vendored from [resend/email-best-practices](https://github.com/resend/email-best-practices) (MIT). Prefer `npx skills add resend/email-best-practices` for updates.

@@ -228,3 +228,9 @@ resend doctor -q
 - **Command failed with an error** → [references/error-codes.md](references/error-codes.md)
 - **Resend SDK integration** (Node.js, Python, Go, etc.) → Install the [`resend`](https://github.com/resend/resend-skills) skill
 - **AI agent email inbox** → Install the [`agent-email-inbox`](https://github.com/resend/resend-skills) skill
+
+---
+
+## Attribution
+
+Vendored from [resend/resend-cli](https://github.com/resend/resend-cli) (MIT). Prefer `npx skills add resend/resend-cli` for updates.

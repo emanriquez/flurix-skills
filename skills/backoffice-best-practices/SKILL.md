@@ -7,6 +7,11 @@ description: >-
   DataTables, record fichas, soft-delete/trash tabs, global toasts, KPI cards,
   or shadcn/Tailwind admin layouts. Distilled from real product practice
   (stack-agnostic branding; React + Tailwind patterns as the default).
+license: MIT
+metadata:
+  author: flurix
+  version: "1.0.0"
+  last-reviewed: "2026-12-04"
 ---
 
 # Backoffice best practices
@@ -32,7 +37,7 @@ Do **not** bake a specific product brand into new UIs. Use the **consumer projec
 - Login / 2FA / org-picker auth shell
 - App shell with collapsible sidebar
 - Dense tables, filters, empty states
-- Entity “ficha” (record detail) with KPIs + tabs
+- Entity record detail page (“ficha”) with KPIs + tabs
 - Soft-delete / trash / restore flows
 - UI review: “does this feel like a serious backoffice?”
 
@@ -76,7 +81,7 @@ Toolbar **above**: search + filters + primary CTA. Pagination **below**.
 - Row hover; keep actions discoverable (row menu or trailing icons)
 - Prefer progressive enhancement: redesign chrome even if grid lib stays underneath
 
-### 4. Entity ficha (record detail)
+### 4. Entity record detail (ficha)
 
 At-a-glance identity header → KPI strip → tabbed body in section cards.
 
@@ -139,4 +144,4 @@ Backoffice UI check:
 
 ## Origin
 
-Patterns distilled from a production desk/CRM design system and iteration notes (auth → shell → tables → fichas → soft-delete). Branding and product names intentionally omitted so the skill stays reusable.
+Patterns distilled from a production desk/CRM design system and iteration notes (auth → shell → tables → record details → soft-delete). Branding and product names intentionally omitted so the skill stays reusable.

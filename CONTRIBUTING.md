@@ -1,31 +1,41 @@
-# Contributing to Flurix Skills
+# Contribuir a Flurix Skills
 
-Thanks for helping grow a public catalog of Agent Skills for **Cursor** and **Claude Code**.
+Gracias por ayudar a crecer un catálogo público de Agent Skills para **Cursor** y **Claude Code**.
 
-## What belongs here
+## Qué cabe aquí
 
-Reusable skills for **developers in general**: workflows, APIs, security, email, testing, DevOps, etc.
+Skills reutilizables para **developers en general**: workflows, APIs, seguridad, email, testing, DevOps, etc. Priorizamos oficio propio nacido de experiencia real; las skills de terceros se copian (vendored) solo si las usamos a diario.
 
-Inspired by [davila7/claude-code-templates](https://github.com/davila7/claude-code-templates), but this repo stays focused on skills (not a full CLI/marketplace yet).
+Inspirado en [davila7/claude-code-templates](https://github.com/davila7/claude-code-templates), pero este repo se centra en skills (no es un CLI/marketplace completo).
 
-## Quick path
+## Idioma
 
-1. Fork / clone `emanriquez/flurix-skills`
-2. Add `skills/<skill-name>/SKILL.md` (flat layout — see [docs/adding-a-skill.md](docs/adding-a-skill.md))
-3. Update the catalog table in [README.md](README.md) under the right topic
-4. Open a PR with one skill (or one small related set)
+| Dónde | Idioma |
+|-------|--------|
+| `README.md`, `CONTRIBUTING.md`, `docs/` | Español |
+| `SKILL.md` y `references/` | Inglés (lo leen los agentes) |
+| `description` | Inglés + términos disparadores en español cuando ayuden (p. ej. “migración post-cuántica”) |
 
-## Quality bar
+## Ruta rápida
 
-- Clear `description` (what + when)
-- Concrete examples when quality depends on style
-- No API keys, tokens, or private customer data
-- Attribute upstream skills (`metadata.source`, license)
+1. Fork / clone de `emanriquez/flurix-skills`
+2. Añade `skills/<skill-name>/SKILL.md` (layout plano — ver [docs/adding-a-skill.md](docs/adding-a-skill.md))
+3. Actualiza la tabla del catálogo en [README.md](README.md) en la sección correcta
+4. Ejecuta `python3 scripts/validate_skills.py`
+5. Abre un PR con una skill (o un set pequeño relacionado)
 
-## Staging
+## Nivel de calidad
 
-Use `other/` for drafts. Promote to `skills/` when ready for the catalog.
+- `description` clara (qué + cuándo)
+- Ejemplos concretos cuando la calidad depende del estilo
+- `license` en el frontmatter; skills propias con `metadata.author`, `version` y `last-reviewed`
+- Sin API keys, tokens, nombres de clientes ni datos privados
+- Skills de terceros: sección **Attribution**, `metadata.source` y el `LICENSE` del upstream dentro de la carpeta
 
-## License
+## Borradores
 
-Contributions are under the MIT License unless a skill declares otherwise in its frontmatter.
+Usa [`other/`](other/) para borradores. Promuévelos a `skills/` cuando estén listos.
+
+## Licencia
+
+Las contribuciones son MIT salvo que la skill declare otra licencia en su frontmatter.

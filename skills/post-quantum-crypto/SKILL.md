@@ -7,11 +7,16 @@ description: >-
   Use when the user mentions PQC, post-quantum, quantum cryptography, RSA migration,
   ML-KEM, X25519MLKEM768, NIST FIPS 203/204/205, Cloudflare quantum, or asks to
   review crypto readiness / migración post-cuántica across any project.
+license: MIT
+metadata:
+  author: flurix
+  version: "1.0.0"
+  last-reviewed: "2026-12-04"
 ---
 
 # Post-quantum cryptography (PQC) readiness
 
-Skill for agents auditing **any** app or infra: inventory classical crypto, score maturity, and produce a prioritized migration plan. Do **not** treat the Dec 2026 alerts as “RSA is broken today”; treat them as **accelerate migration**.
+Skill for agents auditing **any** app or infra: inventory classical crypto, score maturity, and produce a prioritized migration plan. Do **not** treat recent quantum-computing headlines as “RSA is broken today”; treat them as **accelerate migration**. Facts below were last checked on the `metadata.last-reviewed` date — re-verify NIST and CDN timelines before advising.
 
 ## When to run
 

@@ -7,6 +7,11 @@ description: >-
   mobile security, jailbreak/root checks, Frida detection, Keychain vs AsyncStorage,
   cleartext/ATS debt, SSL pinning readiness, or a security inventory for an RN app.
   Complements android-antifrida for the native AntiFrida module.
+license: MIT
+metadata:
+  author: flurix
+  version: "1.0.0"
+  last-reviewed: "2026-12-04"
 ---
 
 # React Native security best practices
@@ -19,18 +24,18 @@ Companion: `android-antifrida` for integrating a native Frida/hooking detector o
 
 Use these when auditing an existing app:
 
-| Estado | Meaning |
+| Status | Meaning |
 |--------|---------|
-| **Activo** | Runs at boot or in a user flow |
-| **Preparado** | Code exists but is not wired |
-| **Parcial** | Part on, part off or intentionally tolerated |
+| **Active** | Runs at boot or in a user flow |
+| **Ready** | Code exists but is not wired |
+| **Partial** | Part on, part off or intentionally tolerated |
 
 ## Agent workflow
 
 ```
 RN security progress:
 - [ ] 1. Scope: which surfaces (auth, payments, BLE, deep links)?
-- [ ] 2. Inventory controls with Activo / Preparado / Parcial
+- [ ] 2. Inventory controls with Active / Ready / Partial
 - [ ] 3. Device compliance (RASP) policy matrix
 - [ ] 4. Native anti-tamper (Android; iOS gaps called out)
 - [ ] 5. Transport: HTTPS-only intent vs OS cleartext/ATS exceptions
@@ -88,11 +93,11 @@ Decide which threats **kill the process** vs log-only. Document the matrix in th
 | Android | `usesCleartextTraffic=true` or unused Network Security Config XML |
 | iOS | `NSAppTransportSecurity` exceptions / low min TLS on API hosts |
 
-Production traffic should target **HTTPS** via config/env. OS-level exceptions that still allow HTTP are **Parcial** — plan to remove for prod hosts. Adapt allowlists per client/environment; never bake production cleartext as a “best practice”.
+Production traffic should target **HTTPS** via config/env. OS-level exceptions that still allow HTTP are **Partial** — plan to remove for prod hosts. Adapt allowlists per client/environment; never bake production cleartext as a “best practice”.
 
 ### Certificate pinning
 
-If pinning code exists but is **Preparado**:
+If pinning code exists but is **Ready**:
 
 - Do not enable until pin set + **rotation runbook** exist.  
 - Pins/secrets never belong in this skill or public docs — only process: update SHA-256 before cert renewal.
@@ -134,7 +139,7 @@ Telemetry/crash tools support security; they do not replace controls.
 ## 8. Out of scope (say explicitly)
 
 - Backend role checks, rate limits, JWT expiry policy  
-- Pin rotation operations (when pinning is Activo)  
+- Pin rotation operations (when pinning is Active)  
 - Full iOS native anti-Frida parity  
 - Helping bypass RASP / Frida detection on third-party apps  
 
@@ -144,11 +149,11 @@ Telemetry/crash tools support security; they do not replace controls.
 RN security review:
 - [ ] Block screen has no bypass
 - [ ] RASP matrix documented (block vs tolerate vs dev-only)
-- [ ] Android native anti-tamper Activo in release (or gap accepted)
+- [ ] Android native anti-tamper Active in release (or gap accepted)
 - [ ] No production cleartext debt left unexplained
 - [ ] Tokens only in secure storage
 - [ ] allowBackup / ATS reviewed
-- [ ] Pinning Preparado ⇒ rotation plan before enable
+- [ ] Pinning Ready ⇒ rotation plan before enable
 - [ ] ProGuard keeps JNI; no secrets in repo
 - [ ] Permissions match features + privacy strings
 - [ ] Backend limits listed under “does not cover”
@@ -160,7 +165,7 @@ RN security review:
 2. Strip client brand, domains, and file paths from advice unless editing that repo.  
 3. Prefer linking `android-antifrida` over pasting full native integration.  
 4. Never invent or request real pins, API keys, or keystore passwords.  
-5. Mark honest **Parcial** / **Preparado** debt instead of claiming “secure”.
+5. Mark honest **Partial** / **Ready** debt instead of claiming “secure”.
 
 ## Deeper reference
 

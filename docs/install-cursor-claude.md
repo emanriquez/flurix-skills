@@ -1,56 +1,56 @@
-# Install skills in Cursor and Claude Code
+# Instalar skills en Cursor y Claude Code
 
-This repo follows the [Agent Skills](https://agentskills.io/) format: each skill is a folder with a `SKILL.md`.
+Este repo sigue el formato [Agent Skills](https://agentskills.io/): cada skill es una carpeta con un `SKILL.md`.
 
-## Option A — Skills CLI (recommended)
+## Opción A — Skills CLI (recomendada)
 
-Works for Cursor and other agents that use the open skills ecosystem:
+Funciona con Cursor y otros agentes del ecosistema abierto de skills:
 
 ```bash
-# Install the whole catalog
+# Todo el catálogo
 npx skills add emanriquez/flurix-skills
 
-# Or one skill (folder name)
+# O una skill (nombre de carpeta)
 npx skills add emanriquez/flurix-skills@post-quantum-crypto
 npx skills add emanriquez/flurix-skills@resend
 ```
 
-Browse the ecosystem: [skills.sh](https://skills.sh/)
+Explora el ecosistema: [skills.sh](https://skills.sh/)
 
-## Option B — Cursor (project skill)
+## Opción B — Cursor (skill de proyecto)
 
-Copy a skill into the project so everyone on the repo gets it:
+Copia una skill al proyecto para que todo el equipo del repo la tenga:
 
 ```bash
 mkdir -p .cursor/skills
 cp -R path/to/flurix-skills/skills/post-quantum-crypto .cursor/skills/
 ```
 
-Personal (all projects on your machine):
+Personal (todos los proyectos de tu máquina):
 
 ```bash
 mkdir -p ~/.cursor/skills
 cp -R path/to/flurix-skills/skills/resend ~/.cursor/skills/
 ```
 
-## Option C — Claude Code
+## Opción C — Claude Code
 
 ```bash
 mkdir -p .claude/skills
 cp -R path/to/flurix-skills/skills/react-email .claude/skills/
 ```
 
-Or personal:
+O personal:
 
 ```bash
 mkdir -p ~/.claude/skills
 cp -R path/to/flurix-skills/skills/post-quantum-crypto ~/.claude/skills/
 ```
 
-## Claude Code Templates catalog (optional)
+## Catálogo Claude Code Templates (opcional)
 
-If you also use [claude-code-templates](https://github.com/davila7/claude-code-templates), mirror a skill into their `cli-tool/components/skills/{category}/{name}/` layout when you want it on aitmpl.com.
+Si también usas [claude-code-templates](https://github.com/davila7/claude-code-templates), replica la skill en su layout `cli-tool/components/skills/{category}/{name}/` cuando la quieras en aitmpl.com.
 
-## Verify
+## Verificar
 
-After install, ask the agent something that matches the skill `description` (for example “audita PQC” or “envía un email con Resend”). The agent should load the matching `SKILL.md`.
+Tras instalar, pide al agente algo que coincida con la `description` de la skill (por ejemplo “audita PQC” o “envía un email con Resend”). El agente debería cargar el `SKILL.md` correspondiente.

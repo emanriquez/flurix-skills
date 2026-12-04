@@ -7,6 +7,11 @@ description: >-
   components/ui, routing, auth sessions, HTTP clients, monorepo packages, or
   reviewing frontend architecture / folder structure. Complements
   backoffice-best-practices (UX); this skill is about code architecture.
+license: MIT
+metadata:
+  author: flurix
+  version: "1.0.0"
+  last-reviewed: "2026-12-04"
 ---
 
 # Frontend architecture best practices
@@ -150,7 +155,7 @@ Front architecture progress:
 - [ ] 7. Toasts via shared notify — no ad-hoc alerts
 ```
 
-For visual density and table/ficha UX, also load `backoffice-best-practices`.
+For visual density and table and record-detail UX, also load `backoffice-best-practices`.
 
 ## Deeper reference
 

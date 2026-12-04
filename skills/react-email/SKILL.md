@@ -398,3 +398,9 @@ For the full rule set, severity ranking, and authoring checklist, see the [acces
 - Sending Guide: [references/SENDING.md](references/SENDING.md)
 - Internationalization Guide: [references/I18N.md](references/I18N.md)
 - Common Patterns: [references/PATTERNS.md](references/PATTERNS.md)
+
+---
+
+## Attribution
+
+Vendored from [resend/react-email](https://github.com/resend/react-email) (MIT). Prefer `npx skills add resend/react-email` for updates.

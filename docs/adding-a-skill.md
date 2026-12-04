@@ -1,21 +1,22 @@
-# Adding a skill
+# Añadir una skill
 
 ## Layout
 
-Keep skills **flat** under `skills/` so `npx skills` can discover them (same as [resend-skills](https://github.com/resend/resend-skills) and [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills)). Use the root README to group by topic.
+Mantén las skills **planas** bajo `skills/` para que `npx skills` las descubra (igual que [resend-skills](https://github.com/resend/resend-skills) y [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills)). Agrupa por tema solo en el README raíz.
 
 ```text
 skills/<skill-name>/
-├── SKILL.md          # required
-├── references/       # optional deep docs
-├── scripts/          # optional helpers
-└── examples.md       # optional
+├── SKILL.md          # obligatorio
+├── LICENSE           # obligatorio si la skill viene de un upstream
+├── references/       # opcional: docs profundas
+├── scripts/          # opcional: helpers
+└── examples.md       # opcional
 ```
 
-- `skill-name` = kebab-case, max 64 chars, must match frontmatter `name`
-- Prefer one job per skill; split large topics with progressive disclosure (`references/`)
+- `skill-name` = kebab-case, máx. 64 caracteres, igual al `name` del frontmatter
+- Una tarea por skill; divide temas grandes con progressive disclosure (`references/`)
 
-## SKILL.md template
+## Plantilla de SKILL.md (skill propia)
 
 ```markdown
 ---
@@ -23,6 +24,11 @@ name: my-skill-name
 description: >-
   What the skill does and when to use it. Include trigger terms the agent
   should match. Write in third person.
+license: MIT
+metadata:
+  author: flurix
+  version: "1.0.0"
+  last-reviewed: "YYYY-MM-DD"
 ---
 
 # My skill name
@@ -34,23 +40,27 @@ Step-by-step guidance.
 Concrete inputs and expected outcomes.
 ```
 
-## Description rules
+Skill de terceros: `metadata.author` y `metadata.source` (URL del upstream), la `license` del upstream, una sección `## Attribution` y el archivo `LICENSE` original en la carpeta.
 
-- Third person (“Audits TLS…” not “I audit…”)
-- Include **what** and **when**
-- Keep `SKILL.md` under ~500 lines; put detail in `references/`
+## Reglas de la description
 
-## Catalog tags (README only)
+- Tercera persona (“Audits TLS…”, no “I audit…”)
+- Incluye **qué** y **cuándo**
+- Mantén `SKILL.md` bajo ~500 líneas; el detalle va en `references/`
 
-Group new skills in the root README under a section such as **email**, **security**, **devops**, **frontend**. Do **not** nest folders by category.
+## Secciones del catálogo (solo README)
 
-Staging unfinished work in `other/` first is fine — see [other/README.md](../other/README.md).
+Agrupa las skills nuevas en el README raíz bajo una sección como **email**, **security**, **devops**, **frontend**. **No** anides carpetas por categoría.
+
+Puedes dejar trabajo sin terminar en [`other/`](../other/README.md) primero.
 
 ## Checklist
 
-- [ ] Frontmatter `name` matches folder name
-- [ ] Description has trigger terms
-- [ ] No secrets or private URLs
-- [ ] Third-party content attributed (`metadata.source` or README note)
-- [ ] Root `README.md` catalog updated (under the right topic section)
-- [ ] Tested once in Cursor and/or Claude Code
+- [ ] `name` del frontmatter = nombre de la carpeta
+- [ ] La description tiene términos disparadores
+- [ ] `license` declarada (y `LICENSE` del upstream si es de terceros)
+- [ ] Sin secretos, URLs privadas ni datos de clientes
+- [ ] Contenido de terceros con atribución (`metadata.source` + `## Attribution`)
+- [ ] Catálogo del `README.md` actualizado (sección correcta)
+- [ ] `python3 scripts/validate_skills.py` pasa
+- [ ] Probada al menos una vez en Cursor y/o Claude Code

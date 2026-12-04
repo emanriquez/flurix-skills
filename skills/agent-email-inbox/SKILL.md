@@ -398,3 +398,9 @@ For security testing, send test emails from non-allowlisted addresses to verify 
 ## Related Skills
 
 - For full sending and receiving docs, install the `resend` skill
+
+---
+
+## Attribution
+
+Vendored from [resend/resend-skills](https://github.com/resend/resend-skills) (MIT). Prefer `npx skills add resend/resend-skills` for updates.

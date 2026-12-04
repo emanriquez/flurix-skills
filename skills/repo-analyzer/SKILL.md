@@ -7,6 +7,11 @@ description: >-
   VC-Ready Engineering Score (0–100). Use when the user mentions code-analyzer,
   repo-analyzer, evidence pack, due diligence técnica, engineering score,
   compliance pack, C4 Mermaid from a repo, or auditing a codebase for investors.
+license: MIT
+metadata:
+  author: flurix
+  version: "1.0.0"
+  last-reviewed: "2026-12-04"
 ---
 
 # Repo Analyzer (code-analyzer)

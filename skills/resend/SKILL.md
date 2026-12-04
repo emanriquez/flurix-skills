@@ -292,3 +292,9 @@ See [webhooks.md](references/webhooks.md) for full details, signature verificati
 - [Resend Documentation](https://resend.com/docs)
 - [API Reference](https://resend.com/docs/api-reference)
 - [Dashboard](https://resend.com/emails)
+
+---
+
+## Attribution
+
+Vendored from [resend/resend-skills](https://github.com/resend/resend-skills) (MIT). Prefer `npx skills add resend/resend-skills` for updates.
