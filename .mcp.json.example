@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "kapso-docs": {
+      "url": "https://docs.kapso.ai/mcp"
+    },
+    "kapso": {
+      "url": "https://api.kapso.ai/mcp",
+      "headers": {
+        "Authorization": "Bearer ${env:KAPSO_API_KEY}"
+      }
+    }
+  }
+}

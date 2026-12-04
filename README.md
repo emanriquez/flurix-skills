@@ -16,7 +16,7 @@
 <p align="center">
   <a href="https://github.com/emanriquez/flurix-skills/stargazers"><img src="https://img.shields.io/github/stars/emanriquez/flurix-skills?style=flat&label=stars&color=0F766E" alt="GitHub stars" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-0F766E.svg" alt="MIT license" /></a>
-  <img src="https://img.shields.io/badge/skills-10-0F766E.svg" alt="10 skills" />
+  <img src="https://img.shields.io/badge/skills-11-0F766E.svg" alt="11 skills" />
   <img src="https://img.shields.io/badge/Cursor-compatible-111827.svg" alt="Cursor compatible" />
   <img src="https://img.shields.io/badge/Claude%20Code-compatible-111827.svg" alt="Claude Code compatible" />
   <a href="https://agentskills.io/"><img src="https://img.shields.io/badge/format-Agent%20Skills-134E4A.svg" alt="Agent Skills format" /></a>
@@ -26,6 +26,8 @@
   <a href="#install"><b>Install</b></a>
   &nbsp;·&nbsp;
   <a href="#catalog">Catalog</a>
+  &nbsp;·&nbsp;
+  <a href="#mcp-kapso">MCP</a>
   &nbsp;·&nbsp;
   <a href="docs/install-cursor-claude.md">Docs</a>
   &nbsp;·&nbsp;
@@ -60,10 +62,24 @@ Un comando con el [Skills CLI](https://skills.sh/):
 npx skills add emanriquez/flurix-skills
 
 # Un skill
+npx skills add emanriquez/flurix-skills@kapso
 npx skills add emanriquez/flurix-skills@repo-analyzer
 npx skills add emanriquez/flurix-skills@backoffice-best-practices
-npx skills add emanriquez/flurix-skills@android-antifrida
 ```
+
+<details>
+<summary>Skills oficiales de Kapso (complemento)</summary>
+
+Para workflows profundos de integración WhatsApp, Kapso publica su propio catálogo:
+
+```bash
+npx skills add gokapso/agent-skills
+```
+
+El skill [`kapso`](skills/kapso/) de este repo es el **hub** (MCP + CLI + cuándo usar qué). Los de `gokapso` cubren integrate / automate / observe / calling.
+
+</details>
+
 
 <details>
 <summary>Instalación manual (Cursor / Claude Code)</summary>
@@ -85,9 +101,29 @@ Guía completa: [docs/install-cursor-claude.md](docs/install-cursor-claude.md)
 
 </details>
 
+## MCP (Kapso)
+
+Usamos [Kapso](https://kapso.ai) para WhatsApp. En el repo hay un ejemplo listo para Cursor/Claude:
+
+- [`.mcp.json.example`](.mcp.json.example) — Docs MCP + Project MCP  
+- [`.env.example`](.env.example) — `KAPSO_API_KEY` (nunca commitear la real)
+
+| Server | URL | Para qué |
+|--------|-----|----------|
+| **kapso-docs** | `https://docs.kapso.ai/mcp` | Documentación (sin secretos) |
+| **kapso** | `https://api.kapso.ai/mcp` | Operar el proyecto (mensajes, números, webhooks…) |
+
+Copia el ejemplo a tu config MCP de Cursor y exporta `KAPSO_API_KEY` solo si necesitas Project MCP. Empieza en **read-only**. Guía: [skills/kapso](skills/kapso/) · [docs Kapso MCP](https://docs.kapso.ai/docs/whatsapp/mcp).
+
 ## Catalog
 
 Skills en layout **plano** bajo `skills/<name>/` (requerido por `npx skills`). Las categorías son solo para navegar.
+
+### WhatsApp / Kapso
+
+| Skill | Descripción |
+|-------|-------------|
+| [kapso](skills/kapso/) | Hub Kapso: Project MCP, Docs MCP, CLI, seguridad; apunta a [gokapso/agent-skills](https://github.com/gokapso/agent-skills) |
 
 ### Product & UX
 
@@ -129,7 +165,8 @@ flurix-skills/
 │       ├── references/    # opcional
 │       └── scripts/       # opcional
 ├── docs/
-├── other/                 # staging (aún no catalogado)
+├── .mcp.json.example      # Kapso Docs + Project MCP
+├── .env.example
 ├── CONTRIBUTING.md
 └── README.md
 ```
