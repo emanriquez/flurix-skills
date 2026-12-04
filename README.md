@@ -16,7 +16,7 @@
 <p align="center">
   <a href="https://github.com/emanriquez/flurix-skills/stargazers"><img src="https://img.shields.io/github/stars/emanriquez/flurix-skills?style=flat&label=stars&color=0F766E" alt="GitHub stars" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-0F766E.svg" alt="MIT license" /></a>
-  <img src="https://img.shields.io/badge/skills-36-0F766E.svg" alt="36 skills" />
+  <img src="https://img.shields.io/badge/skills-39-0F766E.svg" alt="39 skills" />
   <img src="https://img.shields.io/badge/Cursor-compatible-111827.svg" alt="Cursor compatible" />
   <img src="https://img.shields.io/badge/Claude%20Code-compatible-111827.svg" alt="Claude Code compatible" />
   <a href="https://agentskills.io/"><img src="https://img.shields.io/badge/format-Agent%20Skills-134E4A.svg" alt="Agent Skills format" /></a>
@@ -121,6 +121,9 @@ Layout plano: `skills/<name>/SKILL.md`.
 | [react-native-security-best-practices](skills/react-native-security-best-practices/) | RASP, TLS, Keychain, ProGuard |
 | [android-antifrida](skills/android-antifrida/) | AntiFrida Android |
 | [post-quantum-crypto](skills/post-quantum-crypto/) | Migración PQC |
+| [agent-ready-docs](skills/agent-ready-docs/) | CLAUDE.md/AGENTS.md, docs/ numerados, decisiones abiertas |
+| [app-security-baseline](skills/app-security-baseline/) | Checklist de seguridad web, móvil y API (auth, sesiones, multiempresa) |
+| [admin-ai-assistant](skills/admin-ai-assistant/) | Asistente IA en un admin: tools con el token del usuario, escrituras con confirmación |
 
 ### Design & media (vendored)
 
