@@ -16,7 +16,7 @@
 <p align="center">
   <a href="https://github.com/emanriquez/flurix-skills/stargazers"><img src="https://img.shields.io/github/stars/emanriquez/flurix-skills?style=flat&label=stars&color=0F766E" alt="GitHub stars" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-0F766E.svg" alt="MIT license" /></a>
-  <img src="https://img.shields.io/badge/skills-43-0F766E.svg" alt="43 skills" />
+  <img src="https://img.shields.io/badge/skills-45-0F766E.svg" alt="45 skills" />
   <img src="https://img.shields.io/badge/Cursor-compatible-111827.svg" alt="Cursor compatible" />
   <img src="https://img.shields.io/badge/Claude%20Code-compatible-111827.svg" alt="Claude Code compatible" />
   <a href="https://agentskills.io/"><img src="https://img.shields.io/badge/format-Agent%20Skills-134E4A.svg" alt="Agent Skills format" /></a>
@@ -145,6 +145,15 @@ Layout plano: `skills/<name>/SKILL.md`.
 | [app-store-audit](skills/app-store-audit/) | same |
 
 > **Licencia distinta:** estas dos usan [OpenRoots Agent License 2.3](https://openroots.org/licenses/ora/2.3) (no MIT): gratis bajo USD 20M de ingresos anuales, royalty por encima y sin permiso para entrenar modelos de IA. Además necesitan el clon del upstream para correr sus scripts.
+
+### Compliance — ISO 27001 y SOC 2 (vendored)
+
+| Skill | Descripción | Upstream |
+|-------|-------------|----------|
+| [iso27001](skills/iso27001/) | Gap analysis, SoA, registro de riesgos, Anexo A 2013/2022, políticas, preparación para certificación | [Sushegaad/Claude-Skills-Governance-Risk-and-Compliance](https://github.com/Sushegaad/Claude-Skills-Governance-Risk-and-Compliance) |
+| [soc2](skills/soc2/) | Trust Services Criteria, Tipo I/II, matriz de controles, evidencias, políticas, riesgo de proveedores | same |
+
+> Información general de cumplimiento, no asesoría legal: la certificación ISO la emite un organismo acreditado y el informe SOC 2, una firma CPA.
 
 ### Engineering — Matt Pocock (vendored)
 
